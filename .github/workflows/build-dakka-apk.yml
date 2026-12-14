@@ -1,9 +1,17 @@
 name: Build Dakka Android APK
-on: workflow_dispatch: push: branches: [ "main" ]
-jobs: build-apk: runs-on: ubuntu-latest
+
+on:
+workflow_dispatch:
+push:
+branches:
+- main
+
+jobs:
+build-apk:
+runs-on: ubuntu-latest
 steps:
-  - name: Checkout repository
-    uses: actions/checkout@v4
+- name: Checkout repository
+uses: actions/checkout@v4
 
   - name: Setup Node.js
     uses: actions/setup-node@v4
@@ -27,9 +35,9 @@ steps:
       if [ -f "11.jpeg" ]; then
         cp 11.jpeg www/11.jpeg
       else
-        IMG_FILE=$(find . -maxdepth 2 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) | head -n 1)
-        if [ -n "$IMG_FILE" ]; then
-          cp "$IMG_FILE" www/11.jpeg
+        img_file=$(find . -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) | head -n 1)
+        if [ -n "$img_file" ]; then
+          cp "$img_file" www/11.jpeg
         fi
       fi
 
@@ -37,11 +45,11 @@ steps:
     run: |
       npm init -y
       npm install @capacitor/core @capacitor/cli @capacitor/android
-      npx cap init "Dakka Fantasy" "com.dakka.fantasy" --web-dir=www
+      npx cap init "Dakka" "com.dakka.fantasy" --web-dir www
       npx cap add android
-      npx cap sync android
+      npx cap copy android
 
-  - name: Assemble Debug APK
+  - name: Build Debug APK
     run: |
       cd android
       chmod +x gradlew
