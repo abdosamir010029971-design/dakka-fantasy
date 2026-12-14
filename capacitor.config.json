@@ -1,0 +1,6 @@
+{
+  "appId": "com.dakka.fantasy",
+  "appName": "Dakka",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
