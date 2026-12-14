@@ -1,14 +1,6 @@
 name: Build Dakka Android APK
-
-on:
-workflow_dispatch:
-push:
-branches: [ "main" ]
-
-jobs:
-build-apk:
-runs-on: ubuntu-latest
-
+on: workflow_dispatch: push: branches: [ "main" ]
+jobs: build-apk: runs-on: ubuntu-latest
 steps:
   - name: Checkout repository
     uses: actions/checkout@v4
@@ -18,11 +10,11 @@ steps:
     with:
       node-version: '20'
 
-  - name: Setup Java 17
+  - name: Setup Java 21
     uses: actions/setup-java@v4
     with:
       distribution: 'temurin'
-      java-version: '17'
+      java-version: '21'
 
   - name: Prepare www directory
     run: |
@@ -45,7 +37,7 @@ steps:
     run: |
       npm init -y
       npm install @capacitor/core @capacitor/cli @capacitor/android
-      npx cap init "دكة" "com.dakka.egyptfantasy" --web-dir=www
+      npx cap init "Dakka Fantasy" "com.dakka.fantasy" --web-dir=www
       npx cap add android
       npx cap sync android
 
